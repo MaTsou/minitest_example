@@ -10,6 +10,13 @@ module TestSupport
     end
 
     # Add helper methods to be used by DB tests here.
+    def relation(table_name)
+      app["relations.#{table_name}"]
+    end
+
+    def count(table_name)
+      relation(table_name)&.count || 0
+    end
   end
 end
 

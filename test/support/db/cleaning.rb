@@ -56,14 +56,14 @@ module TestSupport
 
         def all_databases
           @all_databases ||= begin
-            slices = [Hanami.app] + Hanami.app.slices.with_nested
+                               slices = [Hanami.app] + Hanami.app.slices.with_nested
 
-            slices.each_with_object([]) { |slice, dbs|
-              next unless slice.key?("db.rom")
+                               slices.each_with_object([]) { |slice, dbs|
+                                 next unless slice.key?("db.rom")
 
-              dbs.concat slice["db.rom"].gateways.values.map(&:connection)
-            }.uniq
-          end
+                                 dbs.concat slice["db.rom"].gateways.values.map(&:connection)
+                               }.uniq
+                             end
         end
       end
     end
